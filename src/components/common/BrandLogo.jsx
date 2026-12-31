@@ -1,16 +1,16 @@
-import { DEPARTMENT_NAME, LIBRARY_NAME } from '../../lib/constants';
+import { COLLEGE_NAME, DEPARTMENT_NAME, LIBRARY_NAME } from '../../lib/constants';
 
-export function BrandLogo({ dark = false, compact = false, className = '' }) {
+export function BrandLogo({ dark = false, compact = false, showCollege = false, className = '' }) {
   return (
     <div className={`inline-flex items-center gap-3 ${className}`}>
       <div
         className={`relative flex shrink-0 items-center justify-center rounded-xl ${
-          compact ? 'h-9 w-9' : 'h-11 w-11'
+          compact ? (showCollege ? 'h-12 w-12' : 'h-9 w-9') : 'h-11 w-11'
         } ${dark ? 'bg-white/10 ring-1 ring-teal-300/30' : 'bg-[#0f2942] shadow-sm shadow-slate-900/20'}`}
       >
         <svg
           viewBox="0 0 64 64"
-          className={compact ? 'h-6 w-6' : 'h-7 w-7'}
+          className={compact ? (showCollege ? 'h-7 w-7' : 'h-6 w-6') : 'h-7 w-7'}
           fill="none"
           aria-hidden="true"
         >
@@ -31,11 +31,20 @@ export function BrandLogo({ dark = false, compact = false, className = '' }) {
           />
         </svg>
       </div>
-      <div className="min-w-0">
+      <div className="min-w-0 leading-tight">
+        {showCollege && (
+          <p
+            className={`truncate text-sm font-extrabold tracking-tight sm:text-base ${
+              dark ? 'text-white' : 'text-[#0f2942]'
+            }`}
+          >
+            {COLLEGE_NAME}
+          </p>
+        )}
         <p
-          className={`truncate text-[11px] font-semibold tracking-wider uppercase ${
+          className={`truncate text-[10px] font-semibold tracking-wider uppercase sm:text-[11px] ${
             dark ? 'text-teal-300' : 'text-teal-700'
-          }`}
+          } ${showCollege ? 'mt-0.5' : ''}`}
         >
           {DEPARTMENT_NAME}
         </p>
