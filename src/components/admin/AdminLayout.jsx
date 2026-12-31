@@ -156,7 +156,7 @@ export function AdminLayout() {
               <Menu className="h-5 w-5" />
             </button>
             <span className="hidden text-xs font-semibold tracking-wider text-slate-400 uppercase sm:inline">
-              Chemistry Open Book Library &bull; Admin
+              Chemistry Open Book Digital Library &bull; Admin
             </span>
           </div>
 

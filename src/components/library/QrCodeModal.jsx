@@ -109,8 +109,8 @@ export function QrCodeModal({ open, onClose }) {
       ctx.fillText(COLLEGE_NAME, 600, 114);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 54px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText(LIBRARY_NAME, 600, 190);
+      ctx.font = 'bold 46px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(LIBRARY_NAME, 600, 190, 1080);
 
       // QR Frame
       ctx.strokeStyle = '#cbd5e1';

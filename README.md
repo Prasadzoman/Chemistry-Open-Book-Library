@@ -1,4 +1,4 @@
-# Chemistry Open Book Library — Admin Management System
+# Chemistry Open Book Digital Library — Admin Management System
 
 A full-stack static frontend digital library built with **React + Vite + Tailwind CSS** and powered by **Supabase** (PostgreSQL, Auth, Row Level Security, and private Storage) for the **Department of Chemistry**.
 

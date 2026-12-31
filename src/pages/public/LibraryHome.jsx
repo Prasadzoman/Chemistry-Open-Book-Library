@@ -31,6 +31,7 @@ import {
   STUDENT_INSTRUCTIONS,
 } from '../../lib/constants';
 import { getSignedCoverMap, triggerPdfDownload } from '../../lib/storage';
+import { recordAndFetchTotalViews } from '../../lib/stats';
 import { getSupabaseConfigError, isSupabaseConfigured, supabase } from '../../lib/supabase';
 
 export function LibraryHome() {
@@ -39,6 +40,7 @@ export function LibraryHome() {
   const [categories, setCategories] = useState([]);
   const [books, setBooks] = useState([]);
   const [coverMap, setCoverMap] = useState({});
+  const [totalViews, setTotalViews] = useState(null);
   const [loading, setLoading] = useState(isSupabaseConfigured);
   const [error, setError] = useState(null);
 
@@ -92,6 +94,16 @@ export function LibraryHome() {
   useEffect(() => {
     fetchLibraryData();
   }, [fetchLibraryData]);
+
+  useEffect(() => {
+    let active = true;
+    recordAndFetchTotalViews().then((count) => {
+      if (active && count !== null) setTotalViews(count);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const categoryById = useMemo(() => {
     const map = {};
@@ -308,11 +320,15 @@ export function LibraryHome() {
 
           {/* Live Summary Metrics */}
           {isSupabaseConfigured && !loading && !error && (
-            <div className="mt-10 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               <HeroStat label="Published Books" value={stats.totalBooks} />
               <HeroStat label="Subject Areas" value={stats.totalCategories} />
               <HeroStat label="PDF Downloads" value={stats.pdfCount} />
               <HeroStat label="External Links" value={stats.linkCount} />
+              <HeroStat
+                label="Total Viewers"
+                value={totalViews !== null ? totalViews.toLocaleString('en-IN') : '—'}
+              />
             </div>
           )}
         </div>
@@ -351,7 +367,7 @@ export function LibraryHome() {
             </div>
           </div>
         ) : loading ? (
-          <LoadingSpinner label="Loading Chemistry Open Book Library..." />
+          <LoadingSpinner label="Loading Chemistry Open Book Digital Library..." />
         ) : error ? (
           <div className="rounded-2xl border border-red-200 bg-white p-8 shadow-sm">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-600">

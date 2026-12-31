@@ -16,6 +16,7 @@ import {
   AlertCircle,
   BookOpen,
   CheckCircle2,
+  Eye,
   FileEdit,
   FileText,
   Link2,
@@ -24,6 +25,7 @@ import {
 } from 'lucide-react';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { COURSE_LEVELS, formatDate } from '../../lib/constants';
+import { fetchTotalViews } from '../../lib/stats';
 import { listBucketFolder } from '../../lib/storage';
 import { supabase } from '../../lib/supabase';
 
@@ -33,6 +35,7 @@ export function Dashboard() {
   const [books, setBooks] = useState([]);
   const [categories, setCategories] = useState([]);
   const [storagePdfCount, setStoragePdfCount] = useState(0);
+  const [totalViews, setTotalViews] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -40,13 +43,14 @@ export function Dashboard() {
     setLoading(true);
     setError('');
     try {
-      const [booksRes, catsRes, pdfListRes] = await Promise.all([
+      const [booksRes, catsRes, pdfListRes, viewsCount] = await Promise.all([
         supabase
           .from('books')
           .select('*')
           .order('created_at', { ascending: false }),
         supabase.from('categories').select('*').order('name', { ascending: true }),
         listBucketFolder('pdfs'),
+        fetchTotalViews(),
       ]);
 
       if (booksRes.error) throw booksRes.error;
@@ -54,6 +58,7 @@ export function Dashboard() {
 
       setBooks(booksRes.data || []);
       setCategories(catsRes.data || []);
+      setTotalViews(viewsCount);
       if (!pdfListRes.error) {
         setStoragePdfCount(pdfListRes.files.length);
       } else {
@@ -140,7 +145,7 @@ export function Dashboard() {
             Dashboard Overview
           </h1>
           <p className="mt-1 text-sm text-slate-500">
-            Real-time snapshot of the Chemistry Open Book Library catalog and storage.
+            Real-time snapshot of the Chemistry Open Book Digital Library catalog and storage.
           </p>
         </div>
 
@@ -164,7 +169,7 @@ export function Dashboard() {
       </div>
 
       {/* Stat Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         <StatCard
           label="Total Books"
           value={stats.total}
@@ -192,6 +197,13 @@ export function Dashboard() {
           sublabel="Stored in chemistry-books"
           icon={FileText}
           tone="sky"
+        />
+        <StatCard
+          label="Total Viewers"
+          value={totalViews !== null ? totalViews.toLocaleString('en-IN') : '—'}
+          sublabel="Overall website visits"
+          icon={Eye}
+          tone="teal"
         />
       </div>
 

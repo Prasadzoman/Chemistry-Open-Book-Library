@@ -39,7 +39,7 @@ export const LICENSE_PRESETS = [
 
 export const COLLEGE_NAME = "M.V.P. Samaj's Arts, Commerce and Science College, Dindori";
 export const DEPARTMENT_NAME = 'Department of Chemistry';
-export const LIBRARY_NAME = 'Chemistry Open Book Library';
+export const LIBRARY_NAME = 'Chemistry Open Book Digital Library';
 export const LIBRARY_TAGLINE =
   'Free Chemistry Books, Reference Books and Study Materials for B.Sc. Students. All resources are freely accessible for educational purposes — PDF download availability depends on the individual book.';
 export const LIBRARY_MOTTO = 'ONE QR CODE – ALL CHEMISTRY BOOKS – FREE DIGITAL LEARNING';
