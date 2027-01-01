@@ -60,9 +60,9 @@ export function BookDetailModal({
         </button>
 
         {/* Banner Header */}
-        <div className="bg-gradient-to-br from-[#0f2942] via-[#15395b] to-[#0f766e] p-6 text-white sm:p-8">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-            <div className="h-36 w-28 shrink-0 overflow-hidden rounded-xl border border-white/20 bg-white/10 shadow-lg">
+        <div className="bg-gradient-to-br from-[#0f2942] via-[#15395b] to-[#0f766e] p-5 text-white sm:p-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+            <div className="mx-auto h-32 w-24 shrink-0 overflow-hidden rounded-xl border border-white/20 bg-white/10 shadow-lg sm:mx-0 sm:h-36 sm:w-28">
               {coverUrl ? (
                 <img
                   src={coverUrl}
@@ -76,7 +76,7 @@ export function BookDetailModal({
               )}
             </div>
 
-            <div className="min-w-0 flex-1 pr-6">
+            <div className="min-w-0 flex-1 sm:pr-6">
               <div className="flex flex-wrap items-center gap-2">
                 {category && (
                   <span className="rounded-full bg-white/15 px-3 py-0.5 text-xs font-semibold text-teal-100">
@@ -154,16 +154,16 @@ export function BookDetailModal({
             </div>
           )}
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
+          <div className="mt-6 flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-slate-400">
               Added to library on {formatDate(book.created_at)}
             </p>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:gap-2.5">
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                className="min-h-[42px] w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:w-auto"
               >
                 Close
               </button>
@@ -172,7 +172,7 @@ export function BookDetailModal({
                   type="button"
                   disabled={downloading}
                   onClick={() => onDownload(book)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#0f2942] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60"
+                  className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-[#0f2942] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60 sm:w-auto"
                 >
                   {downloading ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -186,7 +186,7 @@ export function BookDetailModal({
                   href={book.external_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0f2942]"
+                  className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0f2942] sm:w-auto"
                 >
                   <ExternalLink className="h-4 w-4" />
                   Open External Book
@@ -210,7 +210,7 @@ function MetaItem({ icon: Icon, label, value }) {
         <p className="text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
           {label}
         </p>
-        <p className="mt-0.5 truncate text-sm font-semibold text-slate-800">{value}</p>
+        <p className="mt-0.5 break-words text-sm font-semibold text-slate-800">{value}</p>
       </div>
     </div>
   );

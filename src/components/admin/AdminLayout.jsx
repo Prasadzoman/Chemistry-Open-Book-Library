@@ -145,28 +145,31 @@ export function AdminLayout() {
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 backdrop-blur-md sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="rounded-xl border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-50 lg:hidden"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:bg-slate-50 lg:hidden"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
             </button>
+            <span className="truncate text-xs font-bold tracking-wide text-[#0f2942] uppercase sm:hidden">
+              Admin Portal
+            </span>
             <span className="hidden text-xs font-semibold tracking-wider text-slate-400 uppercase sm:inline">
               Chemistry Open Book Digital Library &bull; Admin
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
               to="/admin/books/add"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#0f2942] sm:text-sm"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-teal-700 px-3 py-2 text-xs font-semibold whitespace-nowrap text-white transition hover:bg-[#0f2942] sm:px-3.5 sm:text-sm"
             >
               <PlusCircle className="h-4 w-4" />
-              <span className="hidden sm:inline">Add Book</span>
+              <span>Add Book</span>
             </Link>
           </div>
         </header>

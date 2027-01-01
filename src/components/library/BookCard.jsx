@@ -116,7 +116,7 @@ export function BookCard({
               type="button"
               disabled={isDownloading}
               onClick={() => onDownload(book)}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#0f2942] px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0d9488] disabled:opacity-60"
+              className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#0f2942] px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0d9488] disabled:opacity-60 sm:text-xs"
             >
               {isDownloading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -130,7 +130,7 @@ export function BookCard({
               href={book.external_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-teal-700 px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0f2942]"
+              className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-xl bg-teal-700 px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0f2942]"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               Open Book
@@ -140,7 +140,7 @@ export function BookCard({
           <button
             type="button"
             onClick={() => onViewDetails(book)}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800"
+            className="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800"
             title="View book details"
             aria-label={`View details for ${book.title}`}
           >

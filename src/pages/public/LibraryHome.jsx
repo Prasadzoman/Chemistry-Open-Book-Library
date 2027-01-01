@@ -217,23 +217,24 @@ export function LibraryHome() {
     <div className="flex min-h-screen flex-col bg-[#f4f7fa]">
       {/* Sticky Navbar */}
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
-          <Link to="/" className="min-w-0">
+        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-4 sm:px-6 lg:px-8">
+          <Link to="/" className="min-w-0 flex-1">
             <BrandLogo compact showCollege />
           </Link>
 
-          <nav className="flex items-center gap-2 sm:gap-3">
+          <nav className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setQrOpen(true)}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800 sm:px-3.5 sm:text-sm"
+              aria-label="Library QR Code"
+              className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold whitespace-nowrap text-slate-700 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800 sm:px-3.5 sm:text-sm"
             >
               <QrCode className="h-4 w-4 text-teal-700" />
               <span className="hidden sm:inline">Library QR</span>
             </button>
             <Link
               to="/admin/login"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0f2942] px-3 py-2 text-xs font-semibold text-white transition hover:bg-teal-700 sm:px-4 sm:text-sm"
+              className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#0f2942] px-2.5 py-2 text-xs font-semibold whitespace-nowrap text-white transition hover:bg-teal-700 sm:px-4 sm:text-sm"
             >
               <Lock className="h-3.5 w-3.5" />
               <span>Admin</span>
@@ -254,40 +255,40 @@ export function LibraryHome() {
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-teal-300/30 bg-teal-400/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-teal-200">
-              <BookOpen className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-teal-300/30 bg-teal-400/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-teal-200 sm:px-3.5 sm:text-xs">
+              <BookOpen className="h-3.5 w-3.5 shrink-0" />
               {DEPARTMENT_NAME}
             </span>
-            <p className="mt-3 text-sm font-semibold tracking-wide text-teal-100/95 sm:text-base">
+            <p className="mt-2.5 text-sm font-semibold tracking-wide text-teal-100/95 sm:mt-3 sm:text-base">
               {COLLEGE_NAME}
             </p>
-            <h1 className="mt-2 font-serif text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-2 font-serif text-[1.85rem] leading-[1.15] font-bold tracking-tight text-white sm:text-5xl">
               {LIBRARY_NAME}
             </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200/95 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-200/95 sm:mt-4 sm:text-base">
               {LIBRARY_TAGLINE}
             </p>
           </div>
 
           {/* Search Bar */}
-          <div className="mt-8 max-w-2xl">
+          <div className="mt-6 max-w-2xl sm:mt-8">
             <div className="relative flex items-center">
-              <Search className="pointer-events-none absolute left-4 h-5 w-5 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3.5 h-5 w-5 text-slate-400 sm:left-4" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by book title, author, or chemistry subject..."
-                className="w-full rounded-2xl border border-white/20 bg-white py-3.5 pr-12 pl-12 text-sm font-medium text-slate-900 shadow-xl shadow-slate-950/20 placeholder:text-slate-400 focus:border-teal-400 focus:ring-4 focus:ring-teal-400/20 focus:outline-none sm:text-base"
+                placeholder="Search title, author, or subject..."
+                className="w-full rounded-2xl border border-white/20 bg-white py-3.5 pr-11 pl-11 text-base font-medium text-slate-900 shadow-xl shadow-slate-950/20 placeholder:text-slate-400 focus:border-teal-400 focus:ring-4 focus:ring-teal-400/20 focus:outline-none sm:pr-12 sm:pl-12"
                 aria-label="Search books by title or author"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                  className="absolute right-2.5 rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
                   aria-label="Clear search"
                 >
                   <X className="h-4 w-4" />
@@ -296,8 +297,8 @@ export function LibraryHome() {
             </div>
 
             {/* Course Level Quick Pills */}
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <span className="mr-1 text-xs font-medium text-teal-200/90">Course Level:</span>
+            <div className="no-scrollbar mt-4 flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap">
+              <span className="mr-0.5 shrink-0 text-xs font-medium text-teal-200/90">Level:</span>
               {['ALL', ...COURSE_LEVELS].map((level) => {
                 const active = selectedLevel === level;
                 return (
@@ -305,7 +306,7 @@ export function LibraryHome() {
                     key={level}
                     type="button"
                     onClick={() => setSelectedLevel(level)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                    className={`min-h-[34px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition ${
                       active
                         ? 'bg-teal-400 text-[#091a2c] shadow-sm'
                         : 'bg-white/10 text-white/90 ring-1 ring-white/20 hover:bg-white/20'
@@ -320,7 +321,7 @@ export function LibraryHome() {
 
           {/* Live Summary Metrics */}
           {isSupabaseConfigured && !loading && !error && (
-            <div className="mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="mt-7 grid max-w-3xl grid-cols-2 gap-2.5 sm:mt-10 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
               <HeroStat label="Published Books" value={stats.totalBooks} />
               <HeroStat label="Subject Areas" value={stats.totalCategories} />
               <HeroStat label="PDF Downloads" value={stats.pdfCount} />
@@ -328,6 +329,7 @@ export function LibraryHome() {
               <HeroStat
                 label="Total Viewers"
                 value={totalViews !== null ? totalViews.toLocaleString('en-IN') : '—'}
+                className="col-span-2 sm:col-span-1"
               />
             </div>
           )}
@@ -496,9 +498,9 @@ export function LibraryHome() {
             )}
 
             {/* Filter & Sort Toolbar */}
-            <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+            <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs sm:mt-10 sm:p-4">
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-slate-500 uppercase">
                     <SlidersHorizontal className="h-3.5 w-3.5" />
                     Filters
@@ -508,7 +510,7 @@ export function LibraryHome() {
                     value={selectedCategoryId}
                     onChange={(e) => setSelectedCategoryId(e.target.value)}
                     aria-label="Filter by subject"
-                    className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 focus:border-teal-500 focus:bg-white sm:text-sm"
+                    className="min-h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700 focus:border-teal-500 focus:bg-white sm:w-auto"
                   >
                     <option value="ALL">All Subjects</option>
                     {categories.map((cat) => (
@@ -518,39 +520,41 @@ export function LibraryHome() {
                     ))}
                   </select>
 
-                  <select
-                    value={selectedLevel}
-                    onChange={(e) => setSelectedLevel(e.target.value)}
-                    aria-label="Filter by course level"
-                    className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 focus:border-teal-500 focus:bg-white sm:text-sm"
-                  >
-                    <option value="ALL">All Course Levels</option>
-                    {COURSE_LEVELS.map((level) => (
-                      <option key={level} value={level}>
-                        {level}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="grid grid-cols-2 gap-2 sm:contents">
+                    <select
+                      value={selectedLevel}
+                      onChange={(e) => setSelectedLevel(e.target.value)}
+                      aria-label="Filter by course level"
+                      className="min-h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700 focus:border-teal-500 focus:bg-white sm:w-auto"
+                    >
+                      <option value="ALL">All Levels</option>
+                      {COURSE_LEVELS.map((level) => (
+                        <option key={level} value={level}>
+                          {level}
+                        </option>
+                      ))}
+                    </select>
 
-                  <select
-                    value={selectedResourceType}
-                    onChange={(e) => setSelectedResourceType(e.target.value)}
-                    aria-label="Filter by resource type"
-                    className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 focus:border-teal-500 focus:bg-white sm:text-sm"
-                  >
-                    <option value="ALL">All Formats</option>
-                    <option value="PDF">PDF Downloads</option>
-                    <option value="EXTERNAL_LINK">External Links</option>
-                  </select>
+                    <select
+                      value={selectedResourceType}
+                      onChange={(e) => setSelectedResourceType(e.target.value)}
+                      aria-label="Filter by resource type"
+                      className="min-h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700 focus:border-teal-500 focus:bg-white sm:w-auto"
+                    >
+                      <option value="ALL">All Formats</option>
+                      <option value="PDF">PDF Downloads</option>
+                      <option value="EXTERNAL_LINK">External Links</option>
+                    </select>
+                  </div>
 
                   {hasActiveFilters && (
                     <button
                       type="button"
                       onClick={resetFilters}
-                      className="inline-flex items-center gap-1 rounded-xl px-2.5 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50"
+                      className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-xl px-2.5 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50 sm:justify-start"
                     >
                       <X className="h-3.5 w-3.5" />
-                      Clear
+                      Clear filters
                     </button>
                   )}
                 </div>
@@ -565,7 +569,7 @@ export function LibraryHome() {
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
                     aria-label="Sort books"
-                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 focus:border-teal-500"
+                    className="min-h-[38px] rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 focus:border-teal-500 sm:text-sm"
                   >
                     <option value="newest">Recently Added</option>
                     <option value="title">Title (A–Z)</option>
@@ -626,13 +630,13 @@ export function LibraryHome() {
                 <div className="space-y-12">
                   {groupedBySubject.map(({ category, books: catBooks }) => (
                     <div key={category.id}>
-                      <div className="mb-4 flex items-center justify-between gap-4 border-b border-slate-200 pb-3">
-                        <div className="flex items-center gap-3">
-                          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0f2942] text-teal-300">
+                      <div className="mb-4 flex items-center justify-between gap-3 border-b border-slate-200 pb-3">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0f2942] text-teal-300">
                             <CategoryIcon name={category.icon} className="h-4.5 w-4.5" />
                           </div>
-                          <div>
-                            <h3 className="text-lg font-bold text-[#0f2942]">
+                          <div className="min-w-0">
+                            <h3 className="truncate text-base font-bold text-[#0f2942] sm:text-lg">
                               {category.name}
                             </h3>
                             <p className="text-xs text-slate-500">
@@ -644,7 +648,7 @@ export function LibraryHome() {
                         <button
                           type="button"
                           onClick={() => setSelectedCategoryId(category.id)}
-                          className="text-xs font-semibold text-teal-700 hover:text-teal-900"
+                          className="shrink-0 whitespace-nowrap text-xs font-semibold text-teal-700 hover:text-teal-900"
                         >
                           Filter subject
                         </button>
@@ -673,14 +677,14 @@ export function LibraryHome() {
       </main>
 
       {/* Important Instructions for Students */}
-      <section className="mx-auto mt-12 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="mx-auto mt-10 w-full max-w-7xl px-4 sm:mt-12 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-          <div className="border-b border-slate-100 bg-gradient-to-r from-[#0f2942] to-[#0f5c64] px-6 py-4 text-white">
-            <h2 className="text-base font-bold tracking-wide uppercase">
+          <div className="border-b border-slate-100 bg-gradient-to-r from-[#0f2942] to-[#0f5c64] px-4 py-3.5 text-white sm:px-6 sm:py-4">
+            <h2 className="text-sm font-bold tracking-wide uppercase sm:text-base">
               Important Instructions for Students
             </h2>
           </div>
-          <div className="grid grid-cols-1 gap-6 p-6 lg:grid-cols-3 lg:items-center">
+          <div className="grid grid-cols-1 gap-5 p-4 sm:gap-6 sm:p-6 lg:grid-cols-3 lg:items-center">
             <ul className="space-y-2.5 lg:col-span-2">
               {STUDENT_INSTRUCTIONS.map((instruction) => (
                 <li
@@ -758,10 +762,12 @@ export function LibraryHome() {
   );
 }
 
-function HeroStat({ label, value }) {
+function HeroStat({ label, value, className = '' }) {
   return (
-    <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-xs">
-      <p className="text-2xl font-extrabold tracking-tight text-white">{value}</p>
+    <div
+      className={`rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 backdrop-blur-xs sm:px-4 sm:py-3 ${className}`}
+    >
+      <p className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">{value}</p>
       <p className="mt-0.5 text-[11px] font-medium text-teal-100/90">{label}</p>
     </div>
   );

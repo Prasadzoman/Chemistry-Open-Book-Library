@@ -160,7 +160,7 @@ export function QrCodeModal({ open, onClose }) {
       onClick={onClose}
     >
       <div
-        className="animate-fade-up custom-scrollbar relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-8"
+        className="animate-fade-up custom-scrollbar relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -242,10 +242,10 @@ export function QrCodeModal({ open, onClose }) {
                     <img
                       src={qrDataUrl}
                       alt={`QR Code for ${siteInfo.url}`}
-                      className="h-56 w-56 object-contain sm:h-60 sm:w-60"
+                      className="h-44 w-44 object-contain sm:h-60 sm:w-60"
                     />
                   ) : (
-                    <div className="flex h-56 w-56 items-center justify-center text-xs text-slate-400">
+                    <div className="flex h-44 w-44 items-center justify-center text-xs text-slate-400 sm:h-60 sm:w-60">
                       Generating QR code...
                     </div>
                   )}
@@ -288,12 +288,12 @@ export function QrCodeModal({ open, onClose }) {
             </div>
 
             {/* Action Buttons */}
-            <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
+            <div className="mt-5 flex flex-col-reverse gap-2.5 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
               <button
                 type="button"
                 onClick={handleDownloadPng}
                 disabled={!qrDataUrl || downloading}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-900 disabled:opacity-50"
+                className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-900 disabled:opacity-50 sm:w-auto"
               >
                 <Download className="h-4 w-4" />
                 {downloading ? 'Exporting PNG...' : 'Download Hi-Res PNG'}
@@ -302,7 +302,7 @@ export function QrCodeModal({ open, onClose }) {
                 type="button"
                 onClick={handlePrintPoster}
                 disabled={!qrDataUrl}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0f2942] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-50"
+                className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-[#0f2942] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-50 sm:w-auto"
               >
                 <Printer className="h-4 w-4" />
                 Print A4 Poster
